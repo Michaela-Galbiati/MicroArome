@@ -3,82 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="MicroArome: protótipo de apresentação de uma proposta conceitual sobre aromas frutais e aproveitamento de resíduos agroindustriais.">
+  <meta name="description" content="MicroArome: apresentação conceitual sobre aromas frutais, pesquisa e aproveitamento de resíduos agroindustriais.">
   <title>MicroArome | Uma ideia entre ciência e natureza</title>
-  <link rel="stylesheet" href="portfolio.css">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/portfolio.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/app.js" defer></script>
 </head>
-<body id="inicio">
-  <a class="skip" href="#projeto">Pular para o conteúdo</a>
+<body class="route-home">
+  <a class="skip" href="#content">Pular para o conteúdo</a>
   <header class="header">
-    <a class="brand" href="#inicio">Micro<span>Arome</span></a>
-    <nav aria-label="Navegação principal">
-      <a href="#projeto">Projeto</a>
-      <a href="#pesquisa">Pesquisa</a>
-      <a href="#produto">Produto</a>
-      <a href="#mercado">Mercado</a>
-      <a href="#desafios">Desafios</a>
-    </nav>
+    <a class="brand" href="/"><span class="brand-symbol" aria-hidden="true">M<span>·</span>A</span><span class="brand-name">Micro<span>Arome</span><small>DOSSIÊ CONCEITUAL</small></span></a>
+    <nav aria-label="Navegação principal"><a href="/" aria-current="page">Início</a><a href="/pesquisa/">Pesquisa</a><a href="/aplicacoes/">Aplicações</a><a href="/comparar/">Comparar</a><a href="/desafios/">Desafios</a><a href="/referencias/">Referências</a><a href="/sobre/">Sobre</a></nav>
   </header>
-  <main>
-    <section class="hero" aria-labelledby="titulo">
+  <main id="content">
+    <section class="hero">
       <div class="hero-copy">
         <p class="eyebrow">PROJETO CONCEITUAL · PORTFÓLIO</p>
-        <h1 id="titulo">Uma ideia entre ciência e natureza.</h1>
+        <h1>Uma ideia entre ciência e natureza.</h1>
         <p>MicroArome explora, em nível conceitual, a relação entre aromas frutais, microbiologia industrial e o aproveitamento de substratos agroindustriais.</p>
-        <a class="button" href="#projeto">Conhecer a proposta</a>
+        <a class="button" href="/pesquisa/">Conhecer a proposta</a>
         <p class="byline">Projeto de Michaela Galbiati</p>
       </div>
-      <div class="hero-image">
-        <img src="pexels-quang-nguyen-vinh-2135677.jpg" alt="" fetchpriority="high">
-        <span>CONCEITO · AROMAS FRUTAIS</span>
-      </div>
+      <div class="hero-art" aria-hidden="true"><div class="map-top"><span>MAPA DO CONCEITO</span><span>01 / 03</span></div><div class="map-grid"></div><div class="map-orbit orbit-one"></div><div class="map-orbit orbit-two"></div><div class="map-core">M<span>·</span>A<small>PROPOSTA</small></div><div class="map-node node-one"><i></i> MATERIAIS</div><div class="map-node node-two"><i></i> AROMAS</div><div class="map-node node-three"><i></i> EVIDÊNCIAS</div><div class="map-label">INTERFACE CONCEITUAL <span>●</span></div></div>
     </section>
-    <aside class="notice" aria-label="Escopo da proposta">
-      <strong>Sobre este projeto</strong>
-      <p>Esta é uma apresentação de portfólio, não um produto comercial, protocolo de laboratório ou orientação de saúde. Não foram apresentados resultados experimentais neste site.</p>
-    </aside>
-    <section id="projeto" class="section">
-      <p class="eyebrow">01 / PROJETO</p>
-      <h2>Repensar o aproveitamento de resíduos</h2>
-      <p class="lead">A proposta original investiga a possibilidade de transformar resíduos da agroindústria de frutas em insumos para a produção de aromas, com a reutilização de materiais como questão central.</p>
-      <div class="cards">
-        <article class="card"><span class="number">01</span><h3>Matéria-prima</h3><p>Resíduos agroindustriais como ponto de partida conceitual.</p></article>
-        <article class="card"><span class="number">02</span><h3>Pesquisa</h3><p>Biossíntese de compostos aromáticos como tema de estudo.</p></article>
-        <article class="card"><span class="number">03</span><h3>Aplicação</h3><p>Exploração da viabilidade de uma futura solução aromatizante.</p></article>
-      </div>
-    </section>
-    <section id="pesquisa" class="section split">
-      <div class="photo"><img src="pexels-pixabay-59999.jpg" alt="" loading="lazy"></div>
-      <div>
-        <p class="eyebrow">02 / REFERÊNCIA</p>
-        <h2>Uma proposta a investigar</h2>
-        <p>A base de pesquisa indicada no projeto original é um artigo sobre isolamento e seleção de microrganismos pectinolíticos a partir de resíduos agroindustriais para produção de aromas frutais.</p>
-        <p>O artigo é uma referência de estudo, não uma validação do produto proposto. Segurança, eficácia, impacto ambiental e viabilidade precisam de evidências próprias.</p>
-        <a class="text-link" href="https://www.scielo.br/j/cta/a/kfL5X7WYyrSvTdxqnsCNkNj/abstract/?lang=pt">Consultar referência original (SciELO)</a>
-      </div>
-    </section>
-    <section id="produto" class="section">
-      <p class="eyebrow">03 / PRODUTO CONCEITUAL</p>
-      <h2>O que a ideia pretende explorar</h2>
-      <p class="lead">Uma possível solução aromatizante baseada em compostos de origem biotecnológica, com atenção à utilização de resíduos. Trata-se de uma hipótese de produto, sem disponibilidade comercial ou alegações de benefícios à saúde.</p>
-    </section>
-    <section id="mercado" class="section dark">
-      <p class="eyebrow">04 / MERCADO</p>
-      <h2>Uma hipótese de diferenciação</h2>
-      <p>Explorar fontes alternativas de insumos e reaproveitamento de resíduos é a perspectiva proposta no projeto. A comparação com aromatizantes e outras soluções existentes exigiria pesquisa de mercado, custos e avaliação de ciclo de vida.</p>
-    </section>
-    <section id="desafios" class="section">
-      <p class="eyebrow">05 / DESAFIOS</p>
-      <h2>Perguntas que o projeto deixa em aberto</h2>
-      <p>Selecione um tópico para explorar o que ainda precisaria ser estudado.</p>
-      <div class="questions">
-        <details><summary>Segurança e qualidade</summary><p>Uma eventual aplicação exigiria avaliação de segurança e qualidade por profissionais qualificados, além de validação de requisitos regulatórios.</p></details>
-        <details><summary>Estabilidade e formulação</summary><p>É necessário investigar a estabilidade dos compostos de interesse e a viabilidade de futuras formulações em condições apropriadas.</p></details>
-        <details><summary>Viabilidade e escala</summary><p>Uma aplicação industrial exigiria estudos de custos, disponibilidade de insumos, controle de qualidade e impacto ambiental.</p></details>
+    <aside class="notice" aria-label="Escopo da proposta"><strong>Sobre este projeto</strong><p>Esta é uma apresentação de portfólio, não um produto comercial, protocolo de laboratório ou orientação de saúde. Não foram apresentados resultados experimentais neste site.</p></aside>
+    <section class="section">
+      <p class="eyebrow">EXPLORAR O PROJETO</p>
+      <h2>Da ideia às perguntas em aberto</h2>
+      <div class="home-index">
+        <a class="card link-card" href="/pesquisa/"><span class="number">01 / PONTO DE PARTIDA</span><h3>Conceito e pesquisa</h3><p>Entenda a questão central e os limites da proposta.</p></a>
+        <a class="card link-card" href="/aplicacoes/"><span class="number">02 / EXPLORADOR</span><h3>Contextos ilustrativos</h3><p>Explore possíveis campos de discussão, sem alegações de aplicação.</p></a>
+        <a class="card link-card" href="/comparar/"><span class="number">03 / INTERAÇÃO</span><h3>Comparar contextos</h3><p>Organize perguntas sobre escopo, evidência e impacto.</p></a>
+        <a class="card link-card" href="/desafios/"><span class="number">04 / LIMITES</span><h3>Desafios</h3><p>Examine questões de segurança, viabilidade e responsabilidade.</p></a>
+        <a class="card link-card" href="/referencias/"><span class="number">05 / LEITURA</span><h3>Referências</h3><p>Identifique a referência original e a abordagem de leitura crítica.</p></a>
+        <a class="card link-card" href="/sobre/"><span class="number">06 / PROJETO</span><h3>Sobre</h3><p>Conheça o escopo desta apresentação e suas escolhas de interface.</p></a>
       </div>
     </section>
   </main>
-  <footer><strong>MicroArome</strong><span>Projeto de portfólio · Michaela Galbiati</span><a href="#inicio">Voltar ao início</a></footer>
+  <footer><strong>MicroArome</strong><span>Projeto de portfólio · Michaela Galbiati</span><a href="/">Voltar ao início</a></footer>
 </body>
 </html>
