@@ -1,35 +1,44 @@
 # MicroArome
 
-Apresentação de portfólio da proposta conceitual MicroArome, de Michaela Galbiati, relacionada à microbiologia industrial, aromas frutais e ao aproveitamento de resíduos agroindustriais.
+Apresentação multipágina de portfólio da proposta conceitual de Michaela Galbiati, relacionada a aromas frutais, microbiologia industrial e aproveitamento de materiais agroindustriais.
 
-O site não representa produto comercial, resultado experimental, orientação de saúde ou protocolo de laboratório. A referência de estudo está vinculada ao artigo indicado no projeto original; não constitui validação da hipótese apresentada.
+O site não representa laboratório, produto comercial, resultado experimental, orientação de saúde ou protocolo técnico. A referência original é contextualizada bibliograficamente, sem reproduzir métodos ou resultados.
 
-## Experiência
+## Páginas e experiência
 
-- Página institucional responsiva, com navegação pelas cinco seções do conceito original.
-- Conteúdo contextualizado, separando proposta de pesquisa e evidência.
-- Perguntas em elementos nativos de expansão, acessíveis pelo teclado.
-- Sem formulário, envio de dados, rastreamento ou dependência JavaScript.
+O build gera dez páginas HTML independentes, com links e acesso direto:
+
+- `/`: apresentação e navegação do projeto.
+- `/pesquisa/`: conceito e níveis de leitura.
+- `/aplicacoes/`: catálogo filtrável de três contextos ilustrativos.
+- `/aplicacoes/ambientes/`, `/aplicacoes/alimentos/`, `/aplicacoes/fragrancias/`: detalhes conceituais e perguntas em aberto.
+- `/comparar/`: seleção de contextos e perspectivas de leitura, sem notas, resultados ou rankings.
+- `/desafios/`: questões expansíveis sobre limites e responsabilidade.
+- `/referencias/`: referência bibliográfica original e leitura crítica.
+- `/sobre/`: autoria e escopo.
+
+A seleção de comparação é local à sessão da aba, sem dados pessoais, envio ou armazenamento permanente. As páginas continuam legíveis sem JavaScript; apenas o filtro e comparação interativos dependem dele.
 
 ## Executar
 
-Requer Python 3:
+Requer Python 3, sem dependências JavaScript:
 
 ```bash
 python3 scripts/build.py
 python3 -m http.server 8000 --directory dist
 ```
 
-Acesse http://localhost:8000.
+Acesse http://localhost:8000. Publique **somente** `dist/`.
 
 ## Estrutura
 
-- `index.html`: conteúdo semântico da apresentação.
-- `portfolio.css`: layout e identidade visual responsivos.
-- `scripts/build.py`: gera `dist/`, apenas com os arquivos necessários à página.
-- `tests/smoke.py`: valida navegação, imagens, responsividade e funcionamento dos elementos interativos em Chromium.
+- `index.html`: início e template de navegação.
+- `portfolio.css`: layout responsivo e ilustração em CSS.
+- `app.js`: filtro e comparação de perguntas em sessão local.
+- `scripts/build.py`: exporta páginas e recursos aprovados.
+- `tests/smoke.py`: valida navegação e interação em Chromium.
 
-Arquivos históricos de Sass, jQuery, Bootstrap e imagens não utilizadas continuam preservados no repositório, sem fazer parte do artefato.
+Arquivos históricos, imagens, bibliotecas e fontes permanecem preservados no Git, mas não integram o artefato. Nenhuma imagem de terceiros é carregada na versão atual.
 
 ## Testar
 
@@ -41,8 +50,8 @@ python3 -m playwright install chromium
 python3 tests/smoke.py
 ```
 
-Opcionalmente defina `BASE_URL` ou `CHROMIUM_PATH` para a URL e o navegador instalados localmente.
+Opcionalmente defina `BASE_URL` ou `CHROMIUM_PATH`.
 
 ## Licença
 
-Código sob [MIT](LICENSE). Imagens originais preservadas no repositório, identificadas nos nomes dos arquivos como fotos Pexels de Quang Nguyen Vinh (2135677) e Pixabay (59999). Materiais de terceiros permanecem sujeitos às respectivas condições de uso.
+Código sob [MIT](LICENSE). Materiais históricos de terceiros permanecem sujeitos às respectivas condições de uso.
