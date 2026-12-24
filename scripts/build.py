@@ -35,11 +35,11 @@ def button(item):
 
 def context_card(item):
     slug,title,category,summary,*_ = item
-    return f'''<article class="card context-card" data-id="{slug}" data-category="{category}"><span class="number">{escape("Aromas e fragrâncias" if category == "fragrancias" else "Alimentos")}</span><h2>{escape(title)}</h2><p>{escape(summary)}</p><a class="text-link" href="/aplicacoes/{slug}/">Explorar contexto: {escape(title)}</a>{button(item)}</article>'''
+    return f'''<article class="card context-card" data-id="{slug}" data-category="{category}"><div class="context-visual {slug}" aria-hidden="true"><i></i><i></i><i></i></div><span class="number">{escape("Aromas e fragrâncias" if category == "fragrancias" else "Alimentos")}</span><h2>{escape(title)}</h2><p>{escape(summary)}</p><a class="text-link" href="/aplicacoes/{slug}/">Explorar contexto: {escape(title)}</a>{button(item)}</article>'''
 
 def research():
     return f'''<section class="section">{heading("01 / CONCEITO E PESQUISA","Repensar o aproveitamento de resíduos","A proposta original relaciona os resíduos da agroindústria de frutas, os aromas frutais e a microbiologia industrial. Nesta apresentação, o tema é tratado exclusivamente em nível conceitual.")}
-    <div class="split"><div class="concept-art" aria-hidden="true"><span>IDEIA</span><span>QUESTÃO</span><span>EVIDÊNCIA</span></div><div><h2>A questão central</h2><p>Que possibilidades de pesquisa poderiam ser discutidas quando o aproveitamento de materiais agroindustriais é considerado como tema? O projeto propõe organizar essa reflexão, e não realizar ou reproduzir experimentos.</p><p>Antes de atribuir benefícios, uma proposta precisaria delimitar seu objetivo, identificar fontes e discutir os limites das evidências disponíveis.</p></div></div>
+    <div class="split"><div class="concept-art" aria-hidden="true"><div class="concept-head">LEITURA CONCEITUAL / 03 NÍVEIS</div><span><i>01</i> IDEIA</span><span><i>02</i> QUESTÃO</span><span><i>03</i> EVIDÊNCIA</span><small>ORGANIZAÇÃO DA INFORMAÇÃO · NÃO EXPERIMENTAL</small></div><div><h2>A questão central</h2><p>Que possibilidades de pesquisa poderiam ser discutidas quando o aproveitamento de materiais agroindustriais é considerado como tema? O projeto propõe organizar essa reflexão, e não realizar ou reproduzir experimentos.</p><p>Antes de atribuir benefícios, uma proposta precisaria delimitar seu objetivo, identificar fontes e discutir os limites das evidências disponíveis.</p></div></div>
     <h2>Três níveis de leitura</h2><div class="cards"><article class="card"><span class="number">01</span><h3>Matéria-prima</h3><p>Descrever o desafio de aproveitamento de materiais, sem definir fontes, condições ou etapas de processamento.</p></article><article class="card"><span class="number">02</span><h3>Pesquisa</h3><p>Distinguir a pergunta conceitual, o que foi publicado por terceiros e o que ainda não foi demonstrado no projeto.</p></article><article class="card"><span class="number">03</span><h3>Aplicação</h3><p>Organizar questões sobre finalidade, requisitos e evidências antes de apresentar hipóteses de contexto.</p></article></div>
     <div class="page-actions"><a class="button" href="/aplicacoes/">Explorar aplicações</a><a class="text-link" href="/referencias/">Ler sobre as referências</a></div></section>{NOTICE}'''
 def applications():
@@ -50,7 +50,7 @@ def detail(item):
     slug,title,category,summary,scope,evidence,impact,limit = item
     return f'''<article class="section"><a class="text-link" href="/aplicacoes/">Voltar aos contextos</a>{heading("02 / CONTEXTO ILUSTRATIVO",title,summary)}
     <div class="page-actions">{button(item)}<a class="button" href="/comparar/">Abrir comparação</a></div>
-    <section class="detail-body"><div class="callout"><h2>Escopo da proposta</h2><p>{escape(scope)}</p></div><div class="callout"><h2>Evidências e requisitos</h2><p>{escape(evidence)}</p></div><div class="callout"><h2>Impactos e viabilidade</h2><p>{escape(impact)}</p></div><aside class="dark limit"><h2>Limites da discussão</h2><p>{escape(limit)}</p></aside></section>
+    <section class="detail-body"><div class="callout"><span class="number">01 / ESCOPO</span><h2>Escopo da proposta</h2><p>{escape(scope)}</p></div><div class="callout"><span class="number">02 / EVIDÊNCIAS</span><h2>Evidências e requisitos</h2><p>{escape(evidence)}</p></div><div class="callout"><span class="number">03 / IMPACTO</span><h2>Impactos e viabilidade</h2><p>{escape(impact)}</p></div><aside class="dark limit"><h2>Limites da discussão</h2><p>{escape(limit)}</p></aside></section>
     <h2>Explore outros contextos</h2><div class="cards">{''.join(context_card(t) for t in CONTEXTS if t[0] != slug)}</div></article>{NOTICE}'''
 def compare():
     options = ''.join(f'<label class="compare-check"><input data-select="{t[0]}" type="checkbox" checked> {escape(t[1])}</label>' for t in CONTEXTS)
@@ -75,6 +75,8 @@ def about():
 def write_page(path,title,main,active):
     html = re.sub(r"<title>.*?</title>", f"<title>{escape(title)} | MicroArome</title>", TEMPLATE)
     html = re.sub(r'<main id="content">[\s\S]*?</main>', lambda _: f'<main id="content">{main}</main>', html, count=1)
+    route_class = path.replace("/", "-")
+    html = html.replace('class="route-home"', f'class="route-{route_class}"', 1)
     html = html.replace(' aria-current="page"', '', 1)
     html = html.replace(f'<a href="{active}">', f'<a href="{active}" aria-current="page">', 1)
     dest = OUT / path / "index.html"

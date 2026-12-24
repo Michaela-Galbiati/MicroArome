@@ -33,7 +33,7 @@ Acesse http://localhost:8000. Publique **somente** `dist/`.
 ## Estrutura
 
 - `index.html`: início e template de navegação.
-- `portfolio.css`: layout responsivo e ilustração em CSS.
+- `portfolio.css`: interface de dossiê conceitual com mapa visual em CSS, paleta cobalto e layouts próprios.
 - `app.js`: filtro e comparação de perguntas em sessão local.
 - `scripts/build.py`: exporta páginas e recursos aprovados.
 - `tests/smoke.py`: valida navegação e interação em Chromium.
