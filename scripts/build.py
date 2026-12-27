@@ -85,7 +85,7 @@ def write_page(path,title,main,active):
 if OUT.exists():
     shutil.rmtree(OUT)
 OUT.mkdir()
-for name in ("index.html","portfolio.css","app.js","favicon.svg","LICENSE"):
+for name in ("index.html","portfolio.css","app.js","favicon.svg","LICENSE","favicon.png"):
     shutil.copy2(ROOT/name, OUT/name)
 for path,title,content in [("pesquisa","Pesquisa",research()),("aplicacoes","Contextos de aplicação",applications()),("comparar","Comparar contextos",compare()),("desafios","Desafios",challenges()),("referencias","Referências",references()),("sobre","Sobre",about())]:
     write_page(path,title,content,f"/{path}/")
